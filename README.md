@@ -1,106 +1,139 @@
-# Frontend Mentor - Blog preview card
+# Frontend Mentor - Blog preview card solution
 
-![Design preview for the Blog preview card coding challenge](./preview.jpg)
+This is a solution to the [Blog preview card challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this blog preview card and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+The challenge also suggests three ideas to test yourself:
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+1. Write semantic HTML and use the correct elements for the content. ✅
+2. Get the solution to look similar to the design. ✅
+3. Reduce the font size on smaller screens without media queries. ❌ (not done yet, see [Continued development](#continued-development))
 
-## Where to find everything
+### Screenshots
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+| Viewport | Screenshot |
+| --- | --- |
+| Desktop, 1280×800 | ![Desktop 1280x800](./screenshots/1280x800.png) |
+| Tablet / portrait, 960×1440 | ![960x1440](./screenshots/960x1440.png) |
+| Mobile, 393×852 | ![Mobile 393x852](./screenshots/393x852.png) |
+| Small mobile, 375×667 | ![Mobile 375x667](./screenshots/375x667.png) |
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+### Links
 
-This is a Free+ challenge, so you can also download the Figma design file from the same place you got this starter code. Working from it gives you exact values for styles like `font-size`, `padding` and `margin`, and practice with professional tools.
+- Solution URL: [GitHub repository](https://github.com/Tahinasoa/frontendmentor-blog-preview-card)
+- Live Site URL: [tahinasoa.github.io/frontendmentor-blog-preview-card](https://tahinasoa.github.io/frontendmentor-blog-preview-card/)
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+## My process
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- Semantic HTML5 markup (`main`, `article`, `time`, `footer`)
+- CSS custom properties for the colors
+- Flexbox for the page and card layout
+- Fluid card width with `min()`, no media queries
+- [Figtree](https://fonts.google.com/specimen/Figtree) from Google Fonts (only the 500 and 800 weights)
 
-## Using AI coding assistants
+### What I learned
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+**1. Spacing: browser defaults, `gap` and `margin`.**
+I was lost with the spacing because `<p>` and `<h1>` have default margins that I never wrote, and in a flex container those margins add up with `gap`. I could not tell where each space came from. The fix was to reset the margins, set one `gap` on the card for the normal rhythm, and use `margin-top` only for the exceptions in the design:
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```css
+h1,
+p {
+    margin: 0;
+}
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem; /* the normal rhythm between all children */
+}
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+.author {
+    margin-top: 0.75rem; /* exception: 12px gap + 12px margin = 24px */
+}
+```
 
-## Building your project
+**2. `alt=""` is a valid and intentional choice.**
+I thought every image needed a description. An image that is purely decorative, or that repeats information already in the text (like an avatar next to the author's name), should have an empty `alt` so screen readers skip it.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```html
+<img class="author-avatar" src="assets/images/image-avatar.webp" alt="" />
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+**3. `border` and `outline` are not the same thing.**
+I wanted to remove a border with `border: none`, but what I was seeing was actually the browser's focus `outline`. An `outline` is drawn outside the element and does not take space in the layout. Browsers use it to show which element has keyboard focus, so removing it carelessly hurts keyboard users.
 
-## Deploying your project
+**4. Smaller semantic details.**
+`<main>` instead of `<section>` for the page wrapper, `<time datetime="2023-12-21">` so the date is machine readable, a real `<a href>` inside the title so the title can receive focus and hover, and a `<footer>` inside the `<article>` for the author. I also learned that an `<a>` without an `href` can't be reached with the `Tab` key.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Continued development
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+Things I know I still need to work on:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+- **`clamp()` for fluid font sizes.** I did not implement it. I understand the idea (`clamp(min, preferred, max)`), but I could not see the effect while resizing, and I did not want to ship code I can't observe. Next step: test it with exaggerated values, check the computed `font-size` in DevTools, then apply it to the real sizes.
+- **Focus style.** My hover and focus state only changes the title color to yellow, which has very low contrast on a white background, and I set `outline: none`. I want a visible focus style that doesn't rely on color alone (for example a thick underline).
+- **CSS selectors.** The bare `footer` selector also styles the author `<footer>` inside the card. It should become a class like `.attribution`. I also want to move away from `article > img` towards classes only.
+- **HTML details.** Use `&amp;` (I wrote `&amp` without the semicolon), set `alt=""` on the decorative illustration, add `width`/`height` on images, and add a `<meta name="description">`.
+- **Units.** Use `rem` consistently instead of mixing `px` and `rem`, and remove outdated comments in the CSS.
 
-## Create a custom `README.md`
+### Useful resources
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- [Frontend Mentor challenge page](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS) - the "Ideas to test yourself" section gave me a clear checklist to review my own work.
+- [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) - the reference I will use to finally understand fluid typography.
+- [Utopia fluid type calculator](https://utopia.fyi/clamp/calculator) - generates `clamp()` values from a min and max size.
+- Chrome DevTools (box model view in the Computed tab) - helped me see where margins and padding come from.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### AI Collaboration
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+I used **Claude** (Anthropic) throughout this project, and only Claude. I used it as a reviewer and tutor more than as a code generator.
 
-## Submitting your solution
+**How I used it**
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- **Self-review checklist.** I asked how to check my own work after finishing the challenge. Claude gave me a method: compare with the design, test responsiveness, test keyboard focus, run Lighthouse, validate the HTML. It then fetched the challenge page and pointed me to the "Ideas to test yourself" section.
+- **Comparing my build to the design.** I shared screenshots of the design and of my result. Claude listed visible differences: spacing, line-height, card border, tag size, and the attribution text.
+- **Code review "like a teacher".** I pasted my HTML and CSS and asked for corrections with explanations. Claude reviewed the semantics (`main` vs `section`, `time`, `footer`, `alt` text, link in the title) and the CSS (selector consistency, a single spacing mechanism, `rem`, tokens, `clamp()`).
+- **Spacing fix.** I asked Claude to fix my `margin` and `gap`. It explained browser default margins and the `padding` / `gap` / `margin` split, and gave a corrected stylesheet that I adapted.
+- **Debugging keyboard focus.** I could not reach my links with `Tab`. Claude listed the possible causes (`<a>` without `href`, `all: unset` hiding the outline, testing mistakes) and showed me how to use `document.activeElement` to check.
+- **Lighthouse.** I shared my scores and metrics, and Claude helped me read them and suggested re-testing in a private window, because a Total Blocking Time of over 5 seconds looked more like a test-environment issue than a code issue.
+- **Writing this README.** Claude analysed my code and our conversation, and asked me questions before writing.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+**What worked well**
 
-## Sharing your solution
+- Asking for explanations ("explain like a teacher") instead of only fixes. The reasons behind each point are what I retained.
+- Sending real code and screenshots rather than describing problems. Answers were specific.
+- Claude asked me questions and flagged what I had not done yet (like `clamp()`) rather than letting me claim it.
 
-There are multiple places you can share your solution:
+**What didn't work, or needed care**
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+- **`clamp()` did not click.** Claude explained it several times with examples, including how `vw` works, but I still could not see its effect on my page, so I left it out. Reading about it was not enough, I need to experiment with it myself.
+- **Some suggestions were wrong or off.** Claude first called a section of the challenge page something it is not, and one of its early `clamp()` examples used values that reached the maximum too quickly. I had to check things against the real challenge page and in the browser.
+- **I applied advice "more or less correctly".** Some corrections were only partially applied in my code (see Continued development). Understanding a suggestion and implementing it fully are different steps.
+- **Claude wrote part of the spacing CSS.** I adapted that corrected CSS rather than writing it from nothing, so I want to rebuild it myself on the next challenge to make sure I really own it.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+## Author
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- GitHub - [@Tahinasoa](https://github.com/Tahinasoa)
+- Frontend Mentor - [@Tahinasoa](https://www.frontendmentor.io/profile/Tahinasoa)
