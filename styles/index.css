@@ -19,7 +19,7 @@ body{
     font-family: "Figtree";
 }
 
-section{
+main{
     flex-grow: 1;
     display: flex;
     justify-content: center;
@@ -28,13 +28,14 @@ section{
 
 article{
     background-color: var(--white);
-    width : 400px ;
+    width : min(85%, 384px) ;
     border-radius: 20px;
     padding: 20px;
     display: flex;
     flex-direction: column;
     gap: 5px ;
     box-shadow: 10px 10px black;
+    border : solid 1px black ;
 }
 article>*{
     margin : 0px 0px 5px;
@@ -43,16 +44,28 @@ article>*{
 article>img{
     border-radius: 10px;
     width: 100%;
-    height: auto
+    height: auto;
+    margin-bottom: 20px;
 }
 
 .article-type{
     background-color: var(--yellow);
     width: fit-content;
+    font-size: 14px;
     font-weight: 800;
     padding: 5px 10px;
     border-radius: 4px;
 }
+.publication-date{
+    font-weight: 500;
+}
+.article-title>a{
+    all :unset ;
+}
+.article-title:hover{
+    color : var(--yellow)
+}
+
 
 article>h1{
     font-size: 1.5rem;
@@ -61,6 +74,8 @@ article>h1{
 }
 article>p{
     color : var(--gray500);
+    line-height: 1.5;
+
 }
 
 
@@ -82,4 +97,5 @@ article>p{
 footer{
     padding: 5px;
     color : rgb(41, 28, 28);
+    text-align: center;
 }
