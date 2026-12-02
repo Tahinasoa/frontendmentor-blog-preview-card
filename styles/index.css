@@ -71,20 +71,16 @@ article>img {
     font-weight: 800;
 }
 
-.article-title:hover {
-    color: var(--yellow);
-}
-
 .article-title>a {
     cursor: pointer;
     color: inherit;
     text-decoration: none;
 }
 
+.article-title:hover ,
 .article-title>a:focus-visible {
-    outline: 2px solid var(--gray950);
-    outline-offset: 4px;
-    border-radius: 2px;
+    outline : none ;
+    color: var(--yellow);
 }
 
 .article-description {
