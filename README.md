@@ -93,7 +93,7 @@ I wanted to remove a border with `border: none`, but what I was seeing was actua
 
 Things I know I still need to work on:
 
-- **`clamp()` for fluid font sizes.** I did not implement it. I understand the idea (`clamp(min, preferred, max)`), but I could not see the effect while resizing, and I did not want to ship code I can't observe. Next step: test it with exaggerated values, check the computed `font-size` in DevTools, then apply it to the real sizes.
+- [ ] **TODO:** use `clamp()` for fluid font sizes (no media queries).
 - **Focus style.** My hover and focus state only changes the title color to yellow, which has very low contrast on a white background, and I set `outline: none`. I want a visible focus style that doesn't rely on color alone (for example a thick underline).
 - **CSS selectors.** The bare `footer` selector also styles the author `<footer>` inside the card. It should become a class like `.attribution`. I also want to move away from `article > img` towards classes only.
 - **HTML details.** Use `&amp;` (I wrote `&amp` without the semicolon), set `alt=""` on the decorative illustration, add `width`/`height` on images, and add a `<meta name="description">`.
@@ -102,7 +102,7 @@ Things I know I still need to work on:
 ### Useful resources
 
 - [Frontend Mentor challenge page](https://www.frontendmentor.io/challenges/blog-preview-card-ckPaj01IcS) - the "Ideas to test yourself" section gave me a clear checklist to review my own work.
-- [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) - the reference I will use to finally understand fluid typography.
+- [MDN: `clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) - reference for the `clamp()` TODO.
 - [Utopia fluid type calculator](https://utopia.fyi/clamp/calculator) - generates `clamp()` values from a min and max size.
 - Chrome DevTools (box model view in the Computed tab) - helped me see where margins and padding come from.
 
@@ -124,12 +124,11 @@ I used **Claude** (Anthropic) throughout this project, and only Claude. I used i
 
 - Asking for explanations ("explain like a teacher") instead of only fixes. The reasons behind each point are what I retained.
 - Sending real code and screenshots rather than describing problems. Answers were specific.
-- Claude asked me questions and flagged what I had not done yet (like `clamp()`) rather than letting me claim it.
+- Claude asked me questions and flagged what I had not done yet rather than letting me claim it.
 
 **What didn't work, or needed care**
 
-- **`clamp()` did not click.** Claude explained it several times with examples, including how `vw` works, but I still could not see its effect on my page, so I left it out. Reading about it was not enough, I need to experiment with it myself.
-- **Some suggestions were wrong or off.** Claude first called a section of the challenge page something it is not, and one of its early `clamp()` examples used values that reached the maximum too quickly. I had to check things against the real challenge page and in the browser.
+- **Some suggestions were wrong or off.** Claude first called a section of the challenge page something it is not, and one of its early code examples used badly chosen values. I had to check things against the real challenge page and in the browser.
 - **I applied advice "more or less correctly".** Some corrections were only partially applied in my code (see Continued development). Understanding a suggestion and implementing it fully are different steps.
 - **Claude wrote part of the spacing CSS.** I adapted that corrected CSS rather than writing it from nothing, so I want to rebuild it myself on the next challenge to make sure I really own it.
 
