@@ -15,7 +15,7 @@ body {
     flex-direction: column;
     min-height: 100dvh;
     margin: 0;
-    font-size: 16px;
+    font-size: 1rem;
     font-family: "Figtree", sans-serif;
 }
 
@@ -53,7 +53,7 @@ article>img {
 .article-type {
     background-color: var(--yellow);
     width: fit-content;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 800;
     /* Removed px */
     padding: 5px 10px;
@@ -77,9 +77,13 @@ article>img {
     text-decoration: none;
 }
 
-.article-title:hover ,
+.article-title>a:hover{
+    color : var(--yellow) ;
+}
+
 .article-title>a:focus-visible {
-    outline : none ;
+    outline : 1px dashed  var(--gray950 ) ;
+    border-radius: 0.125rem;
     color: var(--yellow);
 }
 
@@ -106,7 +110,8 @@ article>img {
 }
 
 footer {
+    font-size: small;
     padding: 5px;
-    color: rgb(41, 28, 28);
+    color: var(--gray500) ;
     text-align: center;
 }
